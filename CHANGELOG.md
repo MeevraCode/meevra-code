@@ -2,6 +2,19 @@
 
 Meevra Code release notes. Every release is on the [Releases](https://github.com/MeevraCode/meevra-code/releases) page, with its installer, its license agreement and its third-party notices.
 
+## 2.45.0 — Public Preview
+
+What an agent is shown of your project, and every language. An installed 2.44.2 takes it as a small update (about 2 MB).
+
+### Project context
+- **An agent is shown your project's own code.** Files your `.gitignore` keeps out are no longer picked for a request; a folder named `app` or `update` is no longer skipped; in JavaScript and TypeScript arrow functions, constants and methods are found, not only `function` and `class` declarations.
+- **Any language.** Python, Go, Rust, Java, Kotlin, C#, C and C++, Ruby, PHP, Swift, Scala, Dart, shell, Lua, Elixir and SQL files are read for the names inside them, for that selection and for Brain's map. Names only, on your computer, with no model.
+- **Fewer tokens on some requests.** A request that matched nothing no longer gets a long list of unrelated files, and one very long file is no longer added whole.
+- After the update each project is read through once more in the background.
+
+### Quota
+- **What the API would charge** uses the public list prices of 22 November 2026, for 217 models.
+
 ## 2.44.2 — Public Preview
 
 A small release for the app's words. An installed 2.44.1 takes it as a small update (about 1.3 MB).
