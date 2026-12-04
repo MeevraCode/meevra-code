@@ -35,7 +35,7 @@ This repository holds the **releases** of Meevra Code: the Windows installer, th
   - [Vault](#vault)
   - [Agents and roles](#agents-and-roles)
   - [Providers](#providers)
-  - [Quota and the live quota line](#quota-and-the-live-quota-line)
+  - [Usage & limits and the live quota line](#usage--limits-and-the-live-quota-line)
   - [Tools & MCP](#tools--mcp)
   - [Computer use](#computer-use)
   - [Skills](#skills)
@@ -77,7 +77,7 @@ Meevra Code does not include access to any AI model. You connect your own provid
 
 - **Windows 10 or Windows 11, 64-bit (x64).**
 - An internet connection for cloud AI providers and updates. Local models work without one.
-- At least one AI connection: a plan you sign in to, an API key from a supported provider, or a local model (see [Providers](#providers)).
+- At least one AI connection: an account you sign in to, the free OpenCode agent, an API key from a supported provider, or a local model (see [Providers](#providers)).
 
 ### Install
 
@@ -99,7 +99,7 @@ Your installed version is shown in **Settings › Updates**. Please include it w
 
 ## Your first task
 
-1. **Connect a provider.** Open **Providers** and sign in with a plan you already have (Claude, ChatGPT or Grok Build), add an API key (Anthropic, OpenAI, OpenRouter or Xiaomi MiMo), or set up a local model. Keys are stored encrypted on your computer.
+1. **Connect a provider.** Open **Providers** and sign in to an account you already have (Claude Code, ChatGPT, Grok Build, Antigravity or Kiro), connect the free OpenCode agent, add an API key (Anthropic, OpenAI, OpenRouter or Xiaomi MiMo), or set up a local model. Keys are stored encrypted on your computer.
 2. **Open a project.** Choose a folder on your computer. A git repository works best (it unlocks session branches and the test checks), but any folder works.
 3. **Describe the task.** In **Code**, write what you want built, fixed or changed, and press send. The Lead plans, works, and asks for approval where your approval level says it should.
 4. **Review the result.** When the task ends you see the files that changed, the tests and build Meevra Code ran itself, and a check of every claim the agent made.
@@ -146,6 +146,7 @@ Every message of a thread offers **Reply**, as in a chat app: an answer of the a
 
 - **Approval levels.** *Every step* asks before anything that changes something (reads run freely). *Balanced* lets everyday development run without asking (reads, edits in the workspace, tests, builds, local commands) and still asks for network access, installs, screen control and changes outside the workspace. *Full access* runs every action without asking, but still asks before paid usage beyond your budget and still pauses a task that goes in circles.
 - **Roll back any step.** Every step that changes files is saved as a checkpoint, labelled with what it did. You can rewind a session to any step. Checkpoints are stored locally, in Meevra Code's own data folder.
+- **Several Code tasks at once.** Up to three Code tasks run at the same time, each in a different repository, and sessions that work in their own worktree of one repository run together. A message that has to wait is queued and starts by itself, and **Stop** stops only its own session.
 - **A branch per session (optional).** A Code session can work in its own git worktree on its own branch, so your checkout stays untouched while the agents work. When you are happy, the session's changes are merged into your branch (never forced, never pushed); a conflict is aborted and reported. You can also discard the session.
 
 ### Delivery: from a finished task to a pull request
@@ -182,6 +183,8 @@ Three ways Meevra Code uses its own record of your finished tasks. **None of the
 - **Night shift.** **Queue for the night shift** in the Code composer's **+** menu puts a task in a queue. In the hours you set (23:00 to 07:00 by default), Meevra Code runs the queued tasks one at a time on your current Code model. It runs only on a plan, a free route or a local model, never on a route that costs money, and on a plan it spends only the quota that would otherwise be lost before the reset. It does not start while you are working in Code. A step that needs your approval is not approved while you are away, so the card tells you before the night what your approval level allows. The card on the New task page shows the queue, why a task waits and how each one ended.
 
 ### Mission Control
+
+An optional part: Mission Control, Flow, Bots, Race and TV are off until you turn them on in **Settings > Features**.
 
 The overview page: **who works on what right now**, the latest activity, **what waits for you** (approvals and questions), and your projects. The command bar at the bottom ("Ask Meevra…") starts a new chat or a new Code task from anywhere.
 
@@ -225,11 +228,11 @@ The **Agents** page is where you decide who does what, on which model:
 
 See [What the Public Preview includes](#what-the-public-preview-includes) for the exact list of providers.
 
-### Quota and the live quota line
+### Usage & limits and the live quota line
 
-**Quota** shows plan limits and usage **exactly as providers report them**. The rule is strict: an unknown value stays unknown (never shown as 0 or as an empty bar), a percentage is shown only when the provider reported it or reported exact numbers, and Meevra Code's own token counts are never presented as your remaining plan quota. A provider that reports no limits says so, with a link to where the provider shows them.
+**Usage & limits** (named Quota before 2.52.0) shows plan limits and usage **exactly as providers report them**. The rule is strict: an unknown value stays unknown (never shown as 0 or as an empty bar), a percentage is shown only when the provider reported it or reported exact numbers, and Meevra Code's own token counts are never presented as your remaining plan quota. A provider that reports no limits says so, with a link to where the provider shows them.
 
-The Quota page also includes:
+The page also includes:
 
 - **Paid-API budget** — *Always ask* (the default), a cap **per task, per day or per month** in USD, or *Never use a paid API*.
 - **Local usage** — Meevra Code's own ledger of tokens per day and estimated costs, labelled as estimates, never as provider bills.
@@ -246,9 +249,9 @@ The **quota line** is a thin line on the Code page, under the running task, that
 
 ### Skills
 
-A skill is a short guide an agent reads when a task needs it. **Thirteen built-in skills** ship with Meevra Code and are on from the first start: video prompting, video editing with ffmpeg, Remotion, image generation, image editing, image upscaling, text in images, logo design in SVG, SVG quality, website design, model comparison, and two that choose the right image or video tool.
+A skill is a short guide an agent reads when a task needs it. **Thirteen built-in skills** ship with Meevra Code. Video editing with ffmpeg and image editing are on from the first start, and the others are off until you turn them on: video prompting, video editing with ffmpeg, Remotion, image generation, image editing, image upscaling, text in images, logo design in SVG, SVG quality, website design, model comparison, and two that choose the right image or video tool.
 
-The agent sees one line for each skill and reads a skill only when the task needs it, so skills cost almost nothing until they are used. You find them in **Marketplace › Skills**: the built-in ones carry a **Built in** mark and can be turned off, and you can add your own or install more from GitHub. Skills are read in Code tasks. Chat has no tools, so it reads no skill.
+The agent sees one line for each skill that is on and reads a skill only when the task needs it. You find them in **Marketplace › Skills**: the built-in ones carry a **Built in** mark and can be turned on or off, and you can add your own or install more from GitHub. Skills are read in Code tasks. Chat has no tools, so it reads no skill.
 
 ### Computer use
 
@@ -286,7 +289,7 @@ This section lists the mechanisms that exist in the app. All of them are in the 
 2. **No silent pay-as-you-go.** Automatic model choice never moves work onto a usage-billed API on its own. A fallback to pay-as-you-go happens only if you turn on *Allow API fallback*. A model you chose yourself is always respected.
 3. **A budget you set.** Paid usage is *Always ask* by default. You can set a cap per task, per day or per month, or forbid paid APIs entirely, globally or per agent. Spend is counted from the prices and costs providers report. A model whose price is not reported is never assumed to be inside your budget: Meevra Code asks.
 4. **Pause instead of paying.** When a model reaches a limit its provider reported, or your budget for a paid run is used up, the task **pauses for quota** and shows its choices: continue on another connection, continue on a paid model (with a cost range from the reported price), **wait for the reset** (when the provider reported when it resets), or stop. The same task continues with a hand-off, so nothing is lost.
-5. **Limits shown as the provider reports them.** The Quota page and the live quota line show provider-reported numbers only, so you see a limit coming instead of hitting it. (In the Public Preview this covers, for example, your OpenRouter credit balance; pay-as-you-go API keys have no plan limits, and your spend there is governed by your budget.)
+5. **Limits shown as the provider reports them.** The Usage & limits page and the live quota line show provider-reported numbers only, so you see a limit coming instead of hitting it. (In the Public Preview this covers, for example, your OpenRouter credit balance; pay-as-you-go API keys have no plan limits, and your spend there is governed by your budget.)
 6. **Helpers inherit the Lead's model.** Nobody is opted into spending on several providers without choosing it.
 7. **The stuck detector.** A task going in circles pauses early, before it burns your quota, even under Full access.
 8. **Free-tier guard.** When a free API key gets a real rate-limit reply, Meevra Code freezes that key instead of retrying blindly and burning it again.
@@ -318,9 +321,12 @@ This section lists the mechanisms that exist in the app. All of them are in the 
 | **Coding plans** | The plan's own key | Z.ai GLM Coding Plan, MiniMax M Plan, BytePlus ModelArk Coding Plan and StepFun Step Plan, used through Claude Code. |
 | **Anthropic API** | API key | Pay-as-you-go, billed by Anthropic. |
 | **OpenAI API** | API key | Pay-as-you-go, billed by OpenAI. |
-| **OpenRouter** | Sign in with OpenRouter, or paste an OpenRouter key | One account for models from many labs, billed to your OpenRouter credits. The Quota page shows your credit balance. |
+| **OpenRouter** | Sign in with OpenRouter, or paste an OpenRouter key | One account for models from many labs, billed to your OpenRouter credits. The Usage & limits page shows your credit balance. |
 | **Xiaomi MiMo API** | API key | Pay-as-you-go. |
-| **Grok Build (xAI)** | *Install & connect* in Providers, then xAI's own sign-in | Uses the xAI plan that includes Grok Build. Meevra Code downloads its own copy of Grok Build; xAI's sign-in opens in your browser, Grok Build keeps the login, and Meevra Code never sees it. Grok Build's own tools stay off: every action goes through your approvals. The Quota page shows the plan usage Grok Build reports. |
+| **Grok Build (xAI)** | *Install & connect* in Providers, then xAI's own sign-in | Uses the xAI plan that includes Grok Build. Meevra Code downloads its own copy of Grok Build; xAI's sign-in opens in your browser, Grok Build keeps the login, and Meevra Code never sees it. Grok Build's own tools stay off: every action goes through your approvals. The Usage & limits page shows the plan usage Grok Build reports. |
+| **Antigravity (Google)** | *Connect* in Providers, then Google's own sign-in in your browser; you paste the code it shows into Meevra Code | Meevra Code downloads Google's own Antigravity CLI, checks that it is genuine and signed, and keeps it in its own folder. Antigravity keeps the login; Meevra Code keeps nothing. |
+| **Kiro** | *Connect* in Providers, then Kiro's own sign-in page in your browser | Meevra Code downloads its own copy of Kiro's CLI. Kiro keeps the login, and Meevra Code never sees it. |
+| **OpenCode** | *Connect* in Providers | A free agent with no account. Meevra Code downloads its own copy, and the list of its free models renews itself. |
 | **Xiaomi MiMo Token Plan** | Token Plan key | Xiaomi allows Token Plan quota only in programming tools. Meevra Code uses it for your own coding tasks and chats, and when the plan runs out, never moves the work to pay-as-you-go on its own. Xiaomi shows the remaining credits on its own console. |
 | **Built-in local engine** | A `.gguf` model file on your computer | Runs inside Meevra Code. No separate server needed. |
 | **Local model servers** | Ollama, LM Studio, or any OpenAI-compatible server **running on your computer** | In the Public Preview, custom endpoints must be on this computer (localhost). |

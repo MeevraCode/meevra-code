@@ -2,6 +2,45 @@
 
 Meevra Code release notes. Every release is on the [Releases](https://github.com/MeevraCode/meevra-code/releases) page, with its installer, its license agreement and its third-party notices.
 
+## 2.52.0 — Public Preview
+
+Everything made since 2.45.0: three new connections, several Code tasks at once, Code sessions on the phone and a calmer look. An installed 2.45.0 takes it as a small update (about 3.4 MB). The license agreement is version 1.7, so it is shown once more.
+
+### Connections
+- **Antigravity (Google), OpenCode and Kiro.** Meevra Code installs each program itself and keeps it in its own folder. Antigravity: Google's own sign-in, the code is pasted into Meevra Code's window. OpenCode: a free agent, no account. Kiro: its own sign-in page opens from the Kiro card.
+- **GLM-5.4** on the Z.ai GLM Coding Plan, whose model list now renews itself.
+
+### Code
+- **Up to three Code tasks at once**, each in a different repository; worktree sessions of one repository run together; a message that has to wait is queued; Stop stops only its own session.
+- A model step is ended only when the model has reported nothing for several minutes, a task at work keeps its permissions, and a cut step is counted in usage.
+- Full access also lets the file tools reach outside the working folder.
+- Steps run in the order the model gave them.
+
+### Phone
+- **Code sessions on the phone**: read, send, start and stop, with the same approvals. Off until turned on in Settings > Mobile.
+- The phone page in Meevra Code's colours, answers without protocol lines.
+
+### Look
+- **The Calm look** is the default, in dark and in light.
+- Mission Control, Flow, Bots, Race and TV are optional parts, off until turned on in **Settings > Features**.
+- The input box stays in view, one notice instead of four, folded session lists.
+- Every confirmation is asked inside Meevra Code's own window.
+
+### Usage & limits
+- The Quota page is named **Usage & limits**. It shows what each prompt was made of and what each skill added. An empty period widens by itself.
+- **What the API would charge** uses the public list prices of 4 December 2026, for 210 models.
+
+### Skills
+- Built-in skills are off until turned on, except video editing and picture editing.
+
+### Fixes
+- A renamed Claude model is followed to its new name.
+- A corrected planning request for Code tasks planned by a ChatGPT model. GPT-6 Luna is offered in Chat only.
+- cross-spawn 7.1.2 (security fix).
+
+### License agreement
+- Version 1.7 adds phone access to the list of internet connections: Cloudflare's tunnel service and, while Reconnect by itself is on, Meevra's link directory (link.meevra.si).
+
 ## 2.45.0 — Public Preview
 
 What an agent is shown of your project, and every language. An installed 2.44.2 takes it as a small update (about 2 MB).
