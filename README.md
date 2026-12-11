@@ -116,6 +116,8 @@ Everything below describes what Meevra Code does today. Where a part of the app 
 
 A clean conversation with an AI model, **with no project access**: Chat cannot read or change your files or run commands. Use it to ask questions, think through a design, or get an explanation, without any risk to your work. You can add notes from your [Vault](#vault) as reference text.
 
+**Import chats** under the Chat list brings in the chats that Claude Code and Codex keep on your computer. Meevra Code asks before it imports anything, and only the text is imported.
+
 ### Code tasks: a Lead and helper roles
 
 **Code** is where work happens. You describe the task once, and a small team of agents takes it on:
@@ -147,6 +149,8 @@ Every message of a thread offers **Reply**, as in a chat app: an answer of the a
 - **Approval levels.** *Every step* asks before anything that changes something (reads run freely). *Balanced* lets everyday development run without asking (reads, edits in the workspace, tests, builds, local commands) and still asks for network access, installs, screen control and changes outside the workspace. *Full access* runs every action without asking, but still asks before paid usage beyond your budget and still pauses a task that goes in circles.
 - **Roll back any step.** Every step that changes files is saved as a checkpoint, labelled with what it did. You can rewind a session to any step. Checkpoints are stored locally, in Meevra Code's own data folder.
 - **Several Code tasks at once.** Up to three Code tasks run at the same time, each in a different repository, and sessions that work in their own worktree of one repository run together. A message that has to wait is queued and starts by itself, and **Stop** stops only its own session.
+- **Sub-agents.** One switch in **Settings**, named **Sub-agents**, decides whether a model may start helper agents. It is off until you turn it on, and Meevra Code itself holds every model and every agent program to it. While it is off the Lead works alone.
+- **Only inside Meevra Code.** A task cannot change the settings, hooks, automations, plugins or MCP files of an agent program (Claude Code, Codex, Grok Build, Antigravity, Kiro, OpenCode), at any approval level. The step is refused by a rule, nobody is asked, and the task goes on.
 - **A branch per session (optional).** A Code session can work in its own git worktree on its own branch, so your checkout stays untouched while the agents work. When you are happy, the session's changes are merged into your branch (never forced, never pushed); a conflict is aborted and reported. You can also discard the session.
 
 ### Delivery: from a finished task to a pull request
@@ -224,7 +228,7 @@ The **Agents** page is where you decide who does what, on which model:
 
 ### Providers
 
-**Providers** is the one page for connecting AI services: add or remove API keys, connect local models, and see each connection's models and status. API keys are stored in Meevra Code's encrypted key store on your computer, are never shown again after you save them, and are never sent to Meevra.
+**Providers** is the one page for connecting AI services: add or remove API keys, connect local models, and see each connection's models and status. A program that is not on your computer yet starts to install when you choose it in **Add provider**, and a card has **Sign out** wherever the provider's own program has one. API keys are stored in Meevra Code's encrypted key store on your computer, are never shown again after you save them, and are never sent to Meevra.
 
 See [What the Public Preview includes](#what-the-public-preview-includes) for the exact list of providers.
 
@@ -262,6 +266,8 @@ While it works, the window of the task comes to the front whatever is open, Meev
 ### Terminal
 
 A terminal inside Meevra Code for running approved shell commands. Errors from commands run here are caught by the error catcher. It has its own page, and the **Terminal** button in the title bar (Ctrl+`) opens it in a pane beside the page you are on.
+
+The **Background** pane lists everything that runs in the background, with **Stop** on each row. A model can start a long command there, go on with its work and read the command's output later. A model's commit or push is refused while its own background command still runs.
 
 ### Browser pane
 

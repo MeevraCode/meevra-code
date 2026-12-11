@@ -2,6 +2,49 @@
 
 Meevra Code release notes. Every release is on the [Releases](https://github.com/MeevraCode/meevra-code/releases) page, with its installer, its license agreement and its third-party notices.
 
+## 2.56.0 — Public Preview
+
+Everything made since 2.52.0: one Sub-agents rule, background commands and a Background pane, agent programs that cannot change their own settings, chat import and Sign out. An installed 2.52.0 takes it as a small update (about 2.8 MB). The license agreement is still version 1.7.
+
+### Sub-agents and background work
+- **One Sub-agents rule** for every model and every agent program, one switch in Settings, off until turned on.
+- **Background pane**: everything that runs in the background, with Stop on each row.
+- A model can run a command in the background and read its output later; a waited command may run up to 10 minutes.
+- A model's commit or push is refused while its own background command runs.
+
+### Only inside Meevra Code
+- A task cannot change the hooks, automations, plugins, MCP files or settings of Claude Code, Codex, Grok Build, Antigravity, Kiro or OpenCode, or their machine-wide configuration: for every model, at every approval level, by a file step, a command, a renamed or linked folder, or a command in encoded text.
+
+### Connections
+- **Sign out** on a provider's card wherever the provider's own program has one.
+- Choosing a provider in Add provider installs its program at once.
+- **GPT-6 Luna runs Code tasks.**
+- A refused request is told within seconds; a wrong coding-plan key is told when it is saved.
+- The OpenRouter sign-in comes back straight to the computer when meevra.si does not answer. Grok Build's first install takes the newest checked version.
+
+### Chats
+- **Import chats from Claude Code and Codex**, asked first, text only; long lists fold under Older.
+
+### Approvals
+- A lowered approval level takes effect at once, a raised one from the task's next step.
+- Below Full access a command that reads outside the working folder asks, also through a linked folder.
+- The MCP confirmation names its environment variables and the shell. Full access names its one exception.
+- Bots switched off stops their triggers.
+
+### Usage & limits
+- **What the API would charge**: the maker's own price first, long-context tiers per turn, free models at 0; list prices of 11 December 2026, for 207 models.
+- One meaning of usage on every page. Night shift looks at every window of a plan.
+- Fewer tokens: cached chat history for Claude, the compact tool list for ChatGPT and Grok Leads.
+
+### Browser pane
+- An agent's text and keys go to its own tab, and its click leaves the keyboard where you were typing.
+
+### Fixes
+- A judged task ends as done only when the agent reported it done.
+- Limits and refused keys are read only from the provider's own fields.
+- Brain > Clear leaves no readable copy. Text for the phone goes through the secret filter.
+- A `!` line of a `.gitignore` is honoured. The Hugging Face sign-in button is removed.
+
 ## 2.52.0 — Public Preview
 
 Everything made since 2.45.0: three new connections, several Code tasks at once, Code sessions on the phone and a calmer look. An installed 2.45.0 takes it as a small update (about 3.4 MB). The license agreement is version 1.7, so it is shown once more.
