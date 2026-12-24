@@ -2,6 +2,40 @@
 
 Meevra Code release notes. Every release is on the [Releases](https://github.com/MeevraCode/meevra-code/releases) page, with its installer, its license agreement and its third-party notices.
 
+## 2.60.3 — Public Preview
+
+Everything made since 2.56.0: long Code tasks that work on their own, a context window and a compact point for each model, a redone phone page and faster steps. An installed 2.56.0 takes it as a small update (about 3.1 MB). The license agreement is still version 1.7.
+
+### Long tasks
+- The hours you set (1 to 72) are the limit of a task; the number of model turns no longer ends it.
+- **Continue after a restart** (off until turned on): a task that was working when Meevra Code or the computer stopped goes on by itself.
+- **Don't stop for questions** (off until turned on): the model decides by itself while work is left and repeats the question in its report.
+- Long work is not cut short: long files, plans and model turns no longer stop or fail a task.
+- A task past its promise goes on. A task that waits for a background command is not paused as going in circles.
+- Steps start faster, and the window no longer freezes before each one.
+- A request Claude Code refuses as invalid makes the task's history smaller, or stops it with the true reason.
+
+### Context windows
+- The context window of every model and where it is known from: the provider, the model's program, or what its maker publishes.
+- A compact point for each model, by provider and model, in Settings > Agents.
+- A long Code task on Claude Code works on the window Claude Code reports: fewer tokens, and files reach the model whole.
+
+### Phone
+- The phone page is redone: session list, chat with a composer, light and dark, a model and effort picker.
+- **Ask my computer to connect**: pairing without a QR code, answered in Meevra Code's own window with the number the phone shows.
+
+### Checks
+- Proof strength works on projects whose Git checkout has other line ends than the files.
+- Tests or a build named by a package script are compared with that very script. The proof runs on current versions of vitest.
+
+### Approvals
+- Full access no longer asks about a commit: one that seems to hold a secret is refused by a rule and the task goes on.
+- The guard on pushes reads each Git command with its own statement.
+
+### Models and prices
+- A chosen Claude model keeps running when Claude Code lists it under a shorter name.
+- List prices of 22 December 2026, for 209 models.
+
 ## 2.56.0 — Public Preview
 
 Everything made since 2.52.0: one Sub-agents rule, background commands and a Background pane, agent programs that cannot change their own settings, chat import and Sign out. An installed 2.52.0 takes it as a small update (about 2.8 MB). The license agreement is still version 1.7.
